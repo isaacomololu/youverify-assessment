@@ -3,5 +3,3 @@ coverage/
 .env
 npm-debug.log*
 .DS_Store
-README*
-readme*
