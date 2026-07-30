@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Customer, product, order, and payment microservices.",
+  "scripts": {
+    "install:all": "npm --prefix services/customer-service install && npm --prefix services/product-service install && npm --prefix services/order-service install && npm --prefix services/payment-service install",
+    "test": "npm --prefix services/customer-service test && npm --prefix services/product-service test && npm --prefix services/order-service test && npm --prefix services/payment-service test",
+    "up": "docker compose up --build",
+    "down": "docker compose down -v"
+  }
+}

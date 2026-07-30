@@ -1,0 +1,28 @@
+{
+  "name": "payment-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demonstration-only payment stub. Publishes transaction details to RabbitMQ and runs the queue worker that persists them as transaction history.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "axios": "^1.19.0",
+    "ecommerce-microservices": "file:../..",
+    "express": "^4.19.2",
+    "mongoose": "^8.4.0",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "clearMocks": true
+  }
+}
