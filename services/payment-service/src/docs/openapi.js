@@ -149,7 +149,7 @@ const openapi = {
       },
       PaymentResult: {
         type: 'object',
-        required: ['paymentReference', 'orderId', 'status'],
+        required: ['paymentReference', 'orderId', 'amount', 'status'],
         properties: {
           paymentReference: {
             type: 'string',
@@ -159,6 +159,12 @@ const openapi = {
             type: 'string',
             format: 'uuid',
             example: 'a74c9199-a9e0-4c4f-9104-a82c47e835c9',
+          },
+          amount: {
+            type: 'number',
+            exclusiveMinimum: 0,
+            description: 'Catalogue price taken from product-service',
+            example: 18500,
           },
           status: { type: 'string', enum: ['success'], example: 'success' },
         },

@@ -81,6 +81,7 @@ describe('POST /payments', () => {
     expect(res.body.message).toBe('Payment processed');
     expect(res.body.data.orderId).toBe(validBody.orderId);
     expect(res.body.data.status).toBe('success');
+    expect(res.body.data.amount).toBe(catalogueProduct.price);
     expect(typeof res.body.data.paymentReference).toBe('string');
     expect(res.body.data.paymentReference.startsWith('pay_')).toBe(true);
   });

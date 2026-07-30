@@ -15,12 +15,12 @@ describe('requestPayment', () => {
   it('posts the full payload including productId', async () => {
     axios.post.mockResolvedValue({
       status: 201,
-      data: { message: 'Payment processed', data: { paymentReference: 'pay_abc', orderId: 'o1', status: 'success' } },
+      data: { message: 'Payment processed', data: { paymentReference: 'pay_abc', orderId: 'o1', amount: 45000, status: 'success' } },
     });
 
     const result = await requestPayment(args);
 
-    expect(result).toEqual({ paymentReference: 'pay_abc', orderId: 'o1', status: 'success' });
+    expect(result).toEqual({ paymentReference: 'pay_abc', orderId: 'o1', amount: 45000, status: 'success' });
     expect(axios.post).toHaveBeenCalledWith(
       'http://localhost:3004/payments',
       args,

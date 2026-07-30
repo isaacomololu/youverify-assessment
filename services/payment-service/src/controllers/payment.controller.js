@@ -100,7 +100,7 @@ async function createPayment(req, res, next) {
 
     res.status(201).json({
       message: 'Payment processed',
-      data: { paymentReference, orderId, status: 'success' },
+      data: { paymentReference, orderId, amount, status: 'success' },
     });
   } catch (err) {
     next(err);
